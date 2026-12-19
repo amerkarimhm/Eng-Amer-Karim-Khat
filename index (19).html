@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خط — التليفون اللي على الترابيزة | Eng Amer Karim · AK125</title>
+<meta name="description" content="خط: تليفون على ترابيزة بالليل — ابعت رسالة تظهر على الشاشة، رن، وشوف سجل الرنات والرسايل. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="خط — التليفون اللي على الترابيزة | Eng Amer Karim · AK125">
+<meta property="og:description" content="رسالة على الشاشة، رنة، وسجل مكالمات.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --night:#0d1620; --night2:#16232f; --ink:#e8eef4; --muted:#93a6b6;
+    --accent:#e2a13c; --accent2:#5fc2c7; --line:#22323f; --paper:#0f1c27;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#0a1219;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  header.top{background:linear-gradient(180deg,rgba(10,18,25,.97),rgba(10,18,25,.88));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+  .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{width:38px;height:38px;border-radius:12px;background:#22323f;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;border:1px solid #2f4553}
+  .brand h1{font-size:20px;margin:0}
+  .brand .sub{font-size:12px;color:var(--muted);margin:0}
+  nav.menu{display:flex;flex-wrap:wrap;gap:6px}
+  nav.menu a{font-size:13px;padding:6px 11px;border-radius:999px;background:#101e29;border:1px solid var(--line);color:var(--ink)}
+  nav.menu a:hover{background:#1b3040;text-decoration:none}
+  .snd{border:1px solid var(--line);background:#101e29;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  section{padding:26px 0 8px}
+  h2{font-size:19px;margin:0 0 4px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+  canvas#khScene{width:100%;display:block;border-radius:12px;background:#0a1219}
+  .hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+  .controls{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+  @media(max-width:700px){.controls{grid-template-columns:1fr}}
+  label.fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}
+  input[type=text],select{font:inherit;font-size:14px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#0c1922;color:var(--ink);width:100%}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{font:inherit;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;font-weight:600;background:var(--accent);color:#20180a}
+  .btn.ghost{background:#101e29;color:var(--ink);border:1px solid var(--line)}
+  .btn:active{transform:translateY(1px)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#0c1922;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:17px;font-weight:700;word-break:break-word}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #1b2b38}
+  th{background:#122230;font-size:12.5px}
+  td.num{font-variant-numeric:tabular-nums}
+  .empty{font-size:13.5px;color:var(--muted);padding:10px 4px}
+  #khLog{list-style:none;margin:0;padding:0;max-height:210px;overflow:auto}
+  #khLog li{font-size:13.5px;padding:7px 4px;border-bottom:1px dashed #1b2b38;display:flex;gap:10px}
+  #khLog li span.t{color:#7d93a5;min-width:58px;font-variant-numeric:tabular-nums}
+  footer.bot{border-top:1px solid #16242f;margin-top:26px;padding:18px 0 26px;background:#08121a}
+  footer.bot .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .ak{font-weight:700;color:var(--ink)}
+  .links{display:flex;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">خ</div>
+      <div>
+        <h1>خط</h1>
+        <p class="sub">Eng Amer Karim · AK125</p>
+      </div>
+    </div>
+    <nav class="menu" aria-label="أقسام الموقع">
+      <a href="#khView">المشهد</a>
+      <a href="#khMake">الرسالة</a>
+      <a href="#khTable">السجل</a>
+      <a href="#khLogWrap">الحركة</a>
+    </nav>
+    <button class="snd" id="khSnd" aria-pressed="true">الصوت: شغّال</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="khView">
+    <h2>على الترابيزة</h2>
+    <p class="lead">تليفون على ترابيزة خشب بالليل، جنبه لمبة وكوباية ونتاية شاحن. الرسالة اللي بتبعتها بتظهر على شاشته.</p>
+    <div class="card">
+      <canvas id="khScene" width="900" height="430" aria-label="تليفون على ترابيزة بالليل"></canvas>
+      <p class="hint">لما ترن، التليفون بيهتز والشاشة بتنوّر، والنغمة بتشتغل بنمط رنين حقيقي.</p>
+    </div>
+  </section>
+
+  <section id="khMake">
+    <h2>الرسالة</h2>
+    <p class="lead">اكتب اللي عايز يظهر على الشاشة، واضغط "ابعت". تقدر ترن كمان.</p>
+    <div class="card">
+      <div class="controls">
+        <label class="fld">نص الرسالة (حتى 90 حرف)
+          <input type="text" id="khMsg" maxlength="90" value="وصلت البيت؟" autocomplete="off">
+        </label>
+        <label class="fld">اسم الخط اللي على الشاشة
+          <input type="text" id="khFrom" maxlength="16" value="الخط" autocomplete="off">
+        </label>
+      </div>
+      <div class="rowbtns">
+        <button class="btn" id="khSend">ابعت</button>
+        <button class="btn ghost" id="khRing">رن</button>
+        <button class="btn ghost" id="khStop">اقفل الرنة</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">رسايل مبعوتة</div><div class="v" id="khMsgs">0</div></div>
+        <div class="stat"><div class="k">مرات الرن</div><div class="v" id="khRings">0</div></div>
+        <div class="stat"><div class="k">الحالة</div><div class="v" id="khState">ساكت</div></div>
+        <div class="stat"><div class="k">آخر رسالة</div><div class="v" id="khLast">—</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="khTable">
+    <h2>سجل المكالمات</h2>
+    <p class="lead">آخر 10 حركات على الخط — رنة أو رسالة، ووقتها.</p>
+    <div class="card" style="overflow:auto">
+      <table>
+        <thead><tr><th>الوقت</th><th>النوع</th><th>التفاصيل</th></tr></thead>
+        <tbody id="khTableBody"></tbody>
+      </table>
+      <div class="empty" id="khTableEmpty">لسه مفيش حاجة على الخط.</div>
+    </div>
+  </section>
+
+  <section id="khLogWrap">
+    <h2>الحركة</h2>
+    <p class="lead">كل ضغطة بتتسجل بوقتها.</p>
+    <div class="card">
+      <ul id="khLog"></ul>
+      <div class="empty" id="khLogEmpty">لسه مفيش حركة.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <div><span class="ak">Eng Amer Karim · AK125</span></div>
+    <div class="links">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var state = {
+    messages: [],
+    from: "الخط",
+    msgCount: 0,
+    ringCount: 0,
+    ringing: false,
+    ringStarted: 0,
+    history: [],
+    log: [],
+    sound: true,
+    last: "—"
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function clock(){ var d=new Date(); return pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds()); }
+
+  /* ---------- الصوت ---------- */
+  var actx = null, ringTimer = null;
+  function audio(){
+    if(actx) return actx;
+    try{ var AC = window.AudioContext || window.webkitAudioContext; if(AC) actx = new AC(); }catch(e){ actx = null; }
+    return actx;
+  }
+  function tone(f, dur, type, g0, when){
+    if(!state.sound) return;
+    var ac = audio(); if(!ac) return;
+    try{
+      if(ac.state === "suspended") ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || "sine"; o.frequency.value = f;
+      var t0 = ac.currentTime + (when||0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(g0 || 0.06, t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0+dur+0.03);
+    }catch(e){}
+  }
+  function ringPattern(){
+    // نمط رنين: نغمتين متبادلتين
+    tone(880, 0.22, "sine", 0.07, 0);
+    tone(660, 0.22, "sine", 0.07, 0.26);
+    tone(880, 0.22, "sine", 0.06, 0.52);
+    tone(660, 0.26, "sine", 0.06, 0.78);
+  }
+  function sendSound(){ tone(980, 0.09, "sine", 0.05); tone(1320, 0.10, "sine", 0.04, 0.09); }
+
+  /* ---------- السجل ---------- */
+  function addLog(text){
+    state.log.unshift({ t: clock(), text: text });
+    if(state.log.length > 60) state.log.length = 60;
+    var ul = $("khLog");
+    ul.innerHTML = "";
+    state.log.forEach(function(e){
+      var li = document.createElement("li");
+      var s = document.createElement("span"); s.className = "t"; s.textContent = e.t;
+      var d = document.createElement("span"); d.textContent = e.text;
+      li.appendChild(s); li.appendChild(d); ul.appendChild(li);
+    });
+    $("khLogEmpty").style.display = state.log.length ? "none" : "block";
+  }
+  function addHistory(type, detail){
+    state.history.unshift({ t: clock(), type: type, detail: detail });
+    if(state.history.length > 10) state.history.length = 10;
+    var body = $("khTableBody");
+    body.innerHTML = "";
+    state.history.forEach(function(h){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td class='num'>"+h.t+"</td><td>"+h.type+"</td><td>"+h.detail+"</td>";
+      body.appendChild(tr);
+    });
+    $("khTableEmpty").style.display = state.history.length ? "none" : "block";
+  }
+
+  /* ---------- المشهد ---------- */
+  var cv = $("khScene");
+  var ctx = cv.getContext("2d");
+  var W = 900, H = 430, DPR = 1;
+  var vib = 0;
+
+  function fit(){
+    var rect = cv.getBoundingClientRect();
+    var cssW = Math.max(280, Math.round(rect.width || 900));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = cssW; H = Math.round(cssW*0.478);
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    cv.style.height = H + "px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+  function rrect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+    ctx.closePath();
+  }
+
+  function wrapText(text, maxW){
+    var words = String(text || "").split(" ");
+    var lines = [], line = "";
+    for(var i=0;i<words.length;i++){
+      var test = line ? line + " " + words[i] : words[i];
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+
+  function drawScreen(px, py, pw, ph, t){
+    // خلفية الشاشة
+    var sg = ctx.createLinearGradient(px, py, px, py+ph);
+    sg.addColorStop(0, "#1a2a36"); sg.addColorStop(1, "#0d1a23");
+    ctx.fillStyle = sg; ctx.fillRect(px, py, pw, ph);
+    // شريط علوي
+    ctx.fillStyle = "rgba(226,161,60,0.12)";
+    ctx.fillRect(px, py, pw, ph*0.13);
+    ctx.fillStyle = "#cfe0ec";
+    ctx.font = "700 " + Math.round(ph*0.058) + "px Tahoma, Arial";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(state.from, px + pw*0.06, py + ph*0.068);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#93a6b6";
+    ctx.font = Math.round(ph*0.05) + "px Tahoma, Arial";
+    ctx.fillText(clock().slice(0,5), px + pw*0.94, py + ph*0.068);
+    // فقاعات الرسايل
+    var shown = state.messages.slice(-3);
+    var y = py + ph*0.20;
+    ctx.textAlign = "right";
+    for(var i=0;i<shown.length;i++){
+      var m = shown[i];
+      var fs = Math.round(ph*0.052);
+      ctx.font = "600 " + fs + "px Tahoma, Arial";
+      var lines = wrapText(m.text, pw*0.68).slice(0,3);
+      var bh = lines.length*fs*1.35 + ph*0.045;
+      var bx = px + pw*0.92, bw2 = pw*0.78;
+      var bx0 = px + pw*0.08;
+      var alpha = (i === shown.length-1) ? 1 : 0.55;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = (i === shown.length-1) ? "#2c4a5e" : "#1d3444";
+      rrect(bx0, y, bw2, bh, Math.min(10, ph*0.03)); ctx.fill();
+      ctx.fillStyle = "#e8eef4";
+      var ty = y + ph*0.028 + fs*0.7;
+      for(var li=0; li<lines.length; li++){
+        ctx.fillText(lines[li], bx0 + bw2 - pw*0.04, ty + li*fs*1.35);
+      }
+      ctx.globalAlpha = 1;
+      y += bh + ph*0.035;
+      if(y > py + ph*0.9) break;
+    }
+    if(!shown.length){
+      ctx.fillStyle = "rgba(147,166,182,0.7)";
+      ctx.font = Math.round(ph*0.05) + "px Tahoma, Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("مفيش رسايل لسه", px + pw*0.5, py + ph*0.5);
+    }
+    // شاشة الرنين
+    if(state.ringing){
+      var pulse = 0.10 + 0.10*Math.sin(t*9);
+      ctx.fillStyle = "rgba(226,161,60,"+pulse.toFixed(3)+")";
+      ctx.fillRect(px, py, pw, ph);
+      ctx.fillStyle = "#ffd98a";
+      ctx.font = "700 " + Math.round(ph*0.075) + "px Tahoma, Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("بيرن…", px + pw*0.5, py + ph*0.86);
+    }
+  }
+
+  function drawPhone(cx, cy, pw, ph, t){
+    var shake = state.ringing ? Math.sin(t*38)*W*0.0035 : 0;
+    ctx.save();
+    ctx.translate(cx + shake, cy);
+    ctx.rotate(-0.05);
+    // ظل
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.beginPath(); ctx.ellipse(0, ph*0.52, pw*0.62, ph*0.06, 0, 0, Math.PI*2); ctx.fill();
+    // جسم
+    var bg = ctx.createLinearGradient(-pw/2, 0, pw/2, 0);
+    bg.addColorStop(0,"#2a343d"); bg.addColorStop(0.5,"#3a4750"); bg.addColorStop(1,"#222b33");
+    ctx.fillStyle = bg;
+    rrect(-pw/2, -ph/2, pw, ph, pw*0.13); ctx.fill();
+    // إطار معدني
+    ctx.strokeStyle = "rgba(180,200,215,0.25)"; ctx.lineWidth = Math.max(1.5, pw*0.012);
+    rrect(-pw/2, -ph/2, pw, ph, pw*0.13); ctx.stroke();
+    // الشاشة
+    var sx = -pw*0.42, sy = -ph*0.40, sw = pw*0.84, sh = ph*0.80;
+    ctx.save();
+    rrect(sx, sy, sw, sh, pw*0.06); ctx.clip();
+    drawScreen(sx, sy, sw, sh, t);
+    ctx.restore();
+    // نوتش
+    ctx.fillStyle = "#161d24";
+    rrect(-pw*0.10, -ph*0.455, pw*0.20, ph*0.026, ph*0.013); ctx.fill();
+    // زرار جانبي
+    ctx.fillStyle = "#2a343d";
+    rrect(pw*0.5, -ph*0.18, pw*0.02, ph*0.16, pw*0.01); ctx.fill();
+    // لمعة
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    rrect(-pw*0.46, -ph*0.46, pw*0.16, ph*0.92, pw*0.06); ctx.fill();
+    ctx.restore();
+  }
+
+  function draw(t){
+    var time = t/1000;
+    // حيطة
+    var wall = ctx.createLinearGradient(0,0,0,H*0.60);
+    wall.addColorStop(0,"#0a1219"); wall.addColorStop(1,"#152430");
+    ctx.fillStyle = wall; ctx.fillRect(0,0,W,H*0.60);
+    // هالة لمبة
+    var lampX = W*0.17, lampY = H*0.30;
+    var glow = ctx.createRadialGradient(lampX, lampY, 6, lampX, lampY, W*0.55);
+    glow.addColorStop(0,"rgba(255,214,140,0.30)"); glow.addColorStop(1,"rgba(255,214,140,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0,0,W,H*0.70);
+    // ترابيزة
+    var tableY = H*0.60;
+    var tg = ctx.createLinearGradient(0,tableY,0,H);
+    tg.addColorStop(0,"#5a3d25"); tg.addColorStop(1,"#33210f");
+    ctx.fillStyle = tg; ctx.fillRect(0,tableY,W,H-tableY);
+    ctx.fillStyle = "rgba(255,214,150,0.28)"; ctx.fillRect(0,tableY,W,Math.max(2,H*0.007));
+    ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 1;
+    for(var y=tableY+H*0.06; y<H; y+=H*0.07){
+      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+    }
+    // لمبة مكتب
+    ctx.strokeStyle = "#3a4650"; ctx.lineWidth = Math.max(3, W*0.006);
+    ctx.beginPath();
+    ctx.moveTo(W*0.09, tableY+H*0.02);
+    ctx.lineTo(W*0.11, lampY+H*0.10);
+    ctx.lineTo(W*0.17, lampY);
+    ctx.stroke();
+    ctx.fillStyle = "#2f3a44";
+    ctx.beginPath();
+    ctx.moveTo(W*0.13, lampY-H*0.02);
+    ctx.lineTo(W*0.22, lampY-H*0.02);
+    ctx.lineTo(W*0.205, lampY+H*0.06);
+    ctx.lineTo(W*0.145, lampY+H*0.06);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(255,226,160,0.85)";
+    ctx.beginPath(); ctx.ellipse(W*0.175, lampY+H*0.062, W*0.03, H*0.008, 0, 0, Math.PI*2); ctx.fill();
+    // كوباية
+    ctx.fillStyle = "#31424e";
+    rrect(W*0.79, tableY+H*0.10, W*0.075, H*0.13, 6); ctx.fill();
+    ctx.strokeStyle = "#4a6070"; ctx.lineWidth = Math.max(2, W*0.004);
+    ctx.beginPath(); ctx.arc(W*0.87, tableY+H*0.165, W*0.022, -1.2, 1.2); ctx.stroke();
+    // بخار
+    for(var st=0; st<3; st++){
+      ctx.strokeStyle = "rgba(220,235,245,"+(0.10+0.05*Math.sin(time*1.2+st)).toFixed(2)+")";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W*(0.805+st*0.02), tableY+H*0.09);
+      ctx.quadraticCurveTo(W*(0.815+st*0.02)+Math.sin(time+st)*6, tableY+H*0.05, W*(0.805+st*0.02), tableY+H*0.01);
+      ctx.stroke();
+    }
+    // التليفون
+    drawPhone(W*0.47, tableY+H*0.09, W*0.17, H*0.42, time);
+    // سلك الشاحن
+    ctx.strokeStyle = "#1d262e"; ctx.lineWidth = Math.max(2.5, W*0.005);
+    ctx.beginPath();
+    ctx.moveTo(W*0.47+W*0.09, tableY+H*0.34);
+    ctx.bezierCurveTo(W*0.66, tableY+H*0.44, W*0.60, H*0.98, W*0.80, H*0.95);
+    ctx.stroke();
+    // كشكول وقلم على الشمال
+    ctx.save();
+    ctx.translate(W*0.22, H*0.86); ctx.rotate(-0.06);
+    ctx.fillStyle = "#e9dcc2";
+    rrect(-W*0.09, -H*0.05, W*0.18, H*0.10, 4); ctx.fill();
+    ctx.strokeStyle = "rgba(120,100,70,0.4)"; ctx.lineWidth = 1;
+    for(var ln=1; ln<3; ln++){
+      ctx.beginPath(); ctx.moveTo(-W*0.08, -H*0.05 + H*0.10*ln/3); ctx.lineTo(W*0.08, -H*0.05 + H*0.10*ln/3); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function loop(t){
+    try{ draw(t); }catch(e){}
+    if(state.ringing && Date.now() - state.ringStarted > 6000){
+      stopRing(true);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- الواجهة ---------- */
+  function renderStats(){
+    $("khMsgs").textContent = String(state.msgCount);
+    $("khRings").textContent = String(state.ringCount);
+    $("khState").textContent = state.ringing ? "بيرن" : "ساكت";
+    $("khLast").textContent = state.last;
+  }
+
+  function sendMessage(){
+    var txt = ($("khMsg").value || "").trim().slice(0,90);
+    if(!txt){ addLog("مفيش نص — مش هبعت رسالة فاضية"); return; }
+    state.from = ($("khFrom").value || "الخط").slice(0,16);
+    state.messages.push({ text: txt, t: clock() });
+    if(state.messages.length > 6) state.messages.shift();
+    state.msgCount++;
+    state.last = txt;
+    renderStats();
+    addHistory("رسالة", txt);
+    addLog("بعتت رسالة: «" + txt + "»");
+    sendSound();
+  }
+  function startRing(){
+    state.ringing = true;
+    state.ringStarted = Date.now();
+    state.ringCount++;
+    renderStats();
+    addHistory("رنة", "رنة صادرة من الخط");
+    addLog("رنيت (" + state.ringCount + ")");
+    ringPattern();
+  }
+  function stopRing(auto){
+    if(!state.ringing) return;
+    state.ringing = false;
+    renderStats();
+    addLog(auto ? "الرنة خلصت لوحدها" : "قفلت الرنة");
+  }
+
+  $("khSend").addEventListener("click", sendMessage);
+  $("khRing").addEventListener("click", startRing);
+  $("khStop").addEventListener("click", function(){ stopRing(false); });
+  $("khSnd").addEventListener("click", function(){
+    state.sound = !state.sound;
+    this.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    this.textContent = state.sound ? "الصوت: شغّال" : "الصوت: مقفول";
+    if(state.sound) tone(620, 0.1, "sine", 0.05);
+    addLog(state.sound ? "شغّلت الصوت" : "قفلت الصوت");
+  });
+  window.addEventListener("resize", function(){ try{ fit(); }catch(e){} });
+  window.addEventListener("error", function(ev){ addLog("خطأ في الصفحة: " + (ev.message || "غير معروف")); });
+
+  fit();
+  renderStats();
+  addLog("فتحت الصفحة — الخط ساكت");
+  requestAnimationFrame(loop);
+
+  window.__khat = {
+    state: state,
+    send: function(txt){ if(txt) $("khMsg").value = txt; sendMessage(); return { count: state.msgCount, last: state.last }; },
+    ring: function(){ startRing(); return { ringing: state.ringing, rings: state.ringCount }; },
+    stop: function(){ stopRing(false); return state.ringing; },
+    messages: function(){ return state.messages.slice(); },
+    history: function(){ return state.history.slice(); },
+    scene: function(){ return { w: W, h: H }; }
+  };
+})();
+</script>
+</body>
+</html>
